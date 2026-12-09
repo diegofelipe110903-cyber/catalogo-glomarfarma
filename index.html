@@ -702,12 +702,12 @@ function renderGrid() {
           ? `<span class="badge b-low">Stock bajo: ${p.s} und</span>`
           : `<span class="badge b-ok">Disponible: ${p.s} und</span>`);
 
+    const autoImgSrc = imgSrc || `./images/${p.sku}.jpg`;
     const imgBlock = `
       <div class="img-box">
-        ${imgSrc
-          ? `<img src="${imgSrc}" alt="${p.n}" loading="lazy">`
-          : `<div class="img-placeholder"><span style="font-size:1.5rem;">💊</span><span>${p.l}</span></div>`
-        }
+        <img src="${autoImgSrc}" alt="${p.n}" loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-placeholder" style="display:none;"><span style="font-size:1.5rem;">💊</span><span>${p.l}</span></div>
         ${isDevMode ? `
           <div class="img-dev-overlay">
             <button class="btn-img-edit" onclick="openImgModal('${p.sku}')">📷 ${imgSrc ? 'Cambiar' : 'Subir foto'}</button>
